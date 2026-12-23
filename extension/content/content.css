@@ -1,0 +1,8 @@
+/* scope every rule to an html[data-ponyt-*] flag cause we want a toggle that is off to not match anything */
+
+/* hide comments: ytd-watch-flexy limits it to the watch page */
+html[data-ponyt-hide-comments] ytd-watch-flexy ytd-comments#comments,
+html[data-ponyt-hide-comments] ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],
+html[data-ponyt-hide-comments] ytd-watch-flexy ytd-comments-entry-point-header-renderer {
+  display: none !important;
+}

@@ -1,6 +1,6 @@
 /* scope every rule to an html[data-ponyt-*] flag cause we want a toggle that is off to not match anything */
 
-/* hide shorts: the ytd-shorts player only shows until the redirect to the watch page lands */
+/* hide shorts */
 html[data-ponyt-hide-shorts] ytd-rich-shelf-renderer[is-shorts],
 html[data-ponyt-hide-shorts] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
 html[data-ponyt-hide-shorts] ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
@@ -20,20 +20,20 @@ html[data-ponyt-hide-shorts] ytd-shorts {
   display: none !important;
 }
 
-/* hide home feed: page-subtype="home" limits it to the home page */
+/* hide home feed */
 html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
 html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
   display: none !important;
 }
 
-/* hide comments: ytd-watch-flexy limits it to the watch page */
+/* hide comments */
 html[data-ponyt-hide-comments] ytd-watch-flexy ytd-comments#comments,
 html[data-ponyt-hide-comments] ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],
 html[data-ponyt-hide-comments] ytd-watch-flexy ytd-comments-entry-point-header-renderer {
   display: none !important;
 }
 
-/* hide recommendations: #related moves below the video on narrow windows, so it is hidden by id rather than by column */
+/* hide recommendations */
 html[data-ponyt-hide-recommendations] ytd-watch-flexy #related,
 html[data-ponyt-hide-recommendations] #movie_player .ytp-autonav-endscreen-countdown-overlay,
 html[data-ponyt-hide-recommendations] #movie_player .videowall-endscreen,
@@ -41,7 +41,6 @@ html[data-ponyt-hide-recommendations] #movie_player .ytp-fullscreen-grid {
   display: none !important;
 }
 
-/* the emptied column goes, unless it also holds a playlist or live chat */
 html[data-ponyt-hide-recommendations] ytd-watch-flexy:not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) {
   & #secondary {
     display: none !important;
@@ -52,7 +51,7 @@ html[data-ponyt-hide-recommendations] ytd-watch-flexy:not(:has(#secondary #playl
   }
 }
 
-/* centered layout: theater and fullscreen keep youtube's wide player */
+/* centered layout */
 html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([theater]):not([fullscreen]):not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) #primary {
   min-width: 0 !important;
   max-width: 1280px !important;
@@ -62,7 +61,7 @@ html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([theater]):not([fullsc
   padding-right: var(--ytd-watch-flexy-horizontal-page-margin, 16px) !important;
 }
 
-/* videos per row: the root value is copied into a variable so the grid rules below are written once */
+/* videos per row */
 html[data-ponyt-videos-per-row="2"] { --ponyt-videos-per-row: 2; }
 html[data-ponyt-videos-per-row="3"] { --ponyt-videos-per-row: 3; }
 html[data-ponyt-videos-per-row="4"] { --ponyt-videos-per-row: 4; }
@@ -77,7 +76,6 @@ html[data-ponyt-videos-per-row] ytd-rich-grid-renderer {
   --ytd-rich-grid-item-max-width: none !important;
 }
 
-/* search results are a list rather than a grid, so they are laid out as one here, with anything that is not a video spanning the row */
 html[data-ponyt-videos-per-row] ytd-search ytd-item-section-renderer > #contents {
   display: grid !important;
   grid-template-columns: repeat(var(--ponyt-videos-per-row), minmax(0, 1fr));

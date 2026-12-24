@@ -45,7 +45,6 @@ function listenWhile(active, type, listener, capture = false) {
 }
 
 function resizePlayerOnLayoutChange(previous, settings) {
-  /* the player only resizes its video on window resize, and the centered layout changes its width */
   if (previous.hideRecommendations !== settings.hideRecommendations) window.dispatchEvent(new Event('resize'));
 }
 

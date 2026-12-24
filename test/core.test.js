@@ -83,3 +83,20 @@ test('Hide Comments on sets the hide-comments page flag', () => {
 test('Hide Comments off sets no hide-comments page flag', () => {
   assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideComments: false })), {});
 });
+
+test('Hide Home Feed on sets the hide-home-feed page flag', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideHomeFeed: true })), {
+    'data-ponyt-hide-home-feed': '',
+  });
+});
+
+test('Hide Home Feed off sets no hide-home-feed page flag', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideHomeFeed: false })), {});
+});
+
+test('Hide Home Feed and Hide Comments together set both page flags', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideHomeFeed: true, hideComments: true })), {
+    'data-ponyt-hide-home-feed': '',
+    'data-ponyt-hide-comments': '',
+  });
+});

@@ -14,6 +14,7 @@ const PonytCore = (() => {
   const PAGE_FLAG_PREFIX = 'data-ponyt-';
 
   const TOGGLE_PAGE_FLAGS = {
+    hideHomeFeed: `${PAGE_FLAG_PREFIX}hide-home-feed`,
     hideComments: `${PAGE_FLAG_PREFIX}hide-comments`,
   };
 

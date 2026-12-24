@@ -22,7 +22,8 @@ html[data-ponyt-hide-shorts] ytd-shorts {
 
 /* hide home feed */
 html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
-html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
+html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+html[data-ponyt-hide-home-feed] ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar {
   display: none !important;
 }
 
@@ -74,6 +75,7 @@ html[data-ponyt-hide-sidebar] ytd-app ytd-page-manager {
 
 /* hide topic chips */
 html[data-ponyt-hide-topic-chips] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+html[data-ponyt-hide-topic-chips] ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar,
 html[data-ponyt-hide-topic-chips] ytd-watch-flexy #related yt-related-chip-cloud-renderer,
 html[data-ponyt-hide-topic-chips] ytd-watch-flexy #related chip-bar-view-model {
   display: none !important;
@@ -86,13 +88,13 @@ html[data-ponyt-hide-create-and-notifications] ytd-masthead ytd-notification-top
 }
 
 /* videos per row */
-html[data-ponyt-videos-per-row="2"] { --ponyt-videos-per-row: 2; --ponyt-video-title-size: 20px; }
-html[data-ponyt-videos-per-row="3"] { --ponyt-videos-per-row: 3; --ponyt-video-title-size: 18px; }
-html[data-ponyt-videos-per-row="4"] { --ponyt-videos-per-row: 4; --ponyt-video-title-size: 16px; }
-html[data-ponyt-videos-per-row="5"] { --ponyt-videos-per-row: 5; --ponyt-video-title-size: 15px; }
-html[data-ponyt-videos-per-row="6"] { --ponyt-videos-per-row: 6; --ponyt-video-title-size: 14px; }
-html[data-ponyt-videos-per-row="7"] { --ponyt-videos-per-row: 7; --ponyt-video-title-size: 13px; }
-html[data-ponyt-videos-per-row="8"] { --ponyt-videos-per-row: 8; --ponyt-video-title-size: 12px; }
+html[data-ponyt-videos-per-row="2"] { --ponyt-videos-per-row: 2; --ponyt-video-details-scale: 1.25; }
+html[data-ponyt-videos-per-row="3"] { --ponyt-videos-per-row: 3; --ponyt-video-details-scale: 1.125; }
+html[data-ponyt-videos-per-row="4"] { --ponyt-videos-per-row: 4; --ponyt-video-details-scale: 1; }
+html[data-ponyt-videos-per-row="5"] { --ponyt-videos-per-row: 5; --ponyt-video-details-scale: 0.9375; }
+html[data-ponyt-videos-per-row="6"] { --ponyt-videos-per-row: 6; --ponyt-video-details-scale: 0.875; }
+html[data-ponyt-videos-per-row="7"] { --ponyt-videos-per-row: 7; --ponyt-video-details-scale: 0.8125; }
+html[data-ponyt-videos-per-row="8"] { --ponyt-videos-per-row: 8; --ponyt-video-details-scale: 0.75; }
 
 html[data-ponyt-videos-per-row] ytd-rich-grid-renderer {
   --ytd-rich-grid-items-per-row: var(--ponyt-videos-per-row) !important;
@@ -100,12 +102,9 @@ html[data-ponyt-videos-per-row] ytd-rich-grid-renderer {
   --ytd-rich-grid-item-max-width: none !important;
 }
 
-html[data-ponyt-videos-per-row] ytd-rich-grid-renderer .ytLockupMetadataViewModelTitle,
-html[data-ponyt-videos-per-row] ytd-rich-grid-renderer .ytLockupMetadataViewModelTitle *,
-html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer #video-title,
-html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer #video-title * {
-  font-size: var(--ponyt-video-title-size) !important;
-  line-height: 1.375 !important;
+html[data-ponyt-videos-per-row] ytd-rich-grid-renderer yt-lockup-metadata-view-model,
+html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer .text-wrapper {
+  zoom: var(--ponyt-video-details-scale);
 }
 
 html[data-ponyt-videos-per-row] ytd-search ytd-item-section-renderer > #contents {

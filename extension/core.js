@@ -4,6 +4,7 @@ const ponytCore = (() => {
     hideHomeFeed: 'Hide Home Feed',
     hideRecommendations: 'Hide Recommendations',
     hideComments: 'Hide Comments',
+    hideDescription: 'Hide Description',
     hideSidebar: 'Hide Sidebar',
     hideTopicChips: 'Hide Topic Chips',
     hideCreateAndNotifications: 'Hide Create and Notifications',

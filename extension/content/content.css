@@ -39,6 +39,12 @@ html[data-ponyt-hide-comments] ytd-watch-flexy ytd-comments-entry-point-header-r
   display: none !important;
 }
 
+/* hide description */
+html[data-ponyt-hide-description] ytd-watch-flexy ytd-watch-metadata #description,
+html[data-ponyt-hide-description] ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-structured-description"] {
+  display: none !important;
+}
+
 /* hide recommendations */
 html[data-ponyt-hide-recommendations] ytd-watch-flexy #related,
 html[data-ponyt-hide-recommendations] #movie_player .ytp-autonav-endscreen-countdown-overlay,
@@ -47,7 +53,7 @@ html[data-ponyt-hide-recommendations] #movie_player .ytp-fullscreen-grid {
   display: none !important;
 }
 
-html[data-ponyt-hide-recommendations] ytd-watch-flexy:not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) {
+html[data-ponyt-hide-recommendations] ytd-watch-flexy:not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame, #secondary ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([target-id="engagement-panel-comments-section"], [target-id="engagement-panel-structured-description"]))) {
   & #secondary {
     display: none !important;
   }
@@ -58,7 +64,7 @@ html[data-ponyt-hide-recommendations] ytd-watch-flexy:not(:has(#secondary #playl
 }
 
 /* centered layout */
-html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([theater]):not([fullscreen]):not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) #primary {
+html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([theater]):not([fullscreen]):not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame, #secondary ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([target-id="engagement-panel-comments-section"], [target-id="engagement-panel-structured-description"]))) #primary {
   min-width: 0 !important;
   max-width: 1280px !important;
   margin-left: auto !important;

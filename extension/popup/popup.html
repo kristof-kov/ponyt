@@ -7,18 +7,12 @@
 </head>
 <body>
   <h1>ponyt</h1>
-  <label><input type="checkbox" data-setting="hideShorts" disabled> Hide Shorts</label>
-  <label><input type="checkbox" data-setting="hideHomeFeed" disabled> Hide Home Feed</label>
-  <label><input type="checkbox" data-setting="hideRecommendations" disabled> Hide Recommendations</label>
-  <label><input type="checkbox" data-setting="hideComments" disabled> Hide Comments</label>
-  <label><input type="checkbox" data-setting="hideSidebar" disabled> Hide Sidebar</label>
-  <label><input type="checkbox" data-setting="hideTopicChips" disabled> Hide Topic Chips</label>
-  <label><input type="checkbox" data-setting="hideCreateAndNotifications" disabled> Hide Create and Notifications</label>
+  <div id="toggles"></div>
   <fieldset>
     <legend>Videos Per Row</legend>
     <div class="row">
-      <label><input type="range" min="2" max="8" step="1" data-setting="videosPerRow" disabled> <output></output></label>
-      <label><input type="checkbox" data-setting="videosPerRowDefault" disabled> Default</label>
+      <label><input type="range" id="videos-per-row" step="1" disabled> <output></output></label>
+      <label><input type="checkbox" id="videos-per-row-default" disabled> Default</label>
     </div>
   </fieldset>
   <script src="../core.js"></script>

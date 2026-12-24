@@ -2,7 +2,7 @@ function watchSettings(onSettings) {
   function load() {
     chrome.storage.sync.get(null, (stored) => {
       if (chrome.runtime.lastError) return;
-      onSettings(PonytCore.normalizeSettings(stored));
+      onSettings(ponytCore.normalizeSettings(stored));
     });
   }
 

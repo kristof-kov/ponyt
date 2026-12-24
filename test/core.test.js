@@ -83,41 +83,11 @@ test('default settings put no page flags on the root', () => {
   assert.deepEqual(core.pageFlags(core.normalizeSettings({})), {});
 });
 
-test('Hide Comments on sets the hide-comments page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideComments: true })), {
-    'data-ponyt-hide-comments': '',
-  });
-});
-
-test('Hide Comments off sets no hide-comments page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideComments: false })), {});
-});
-
-test('Hide Home Feed on sets the hide-home-feed page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideHomeFeed: true })), {
-    'data-ponyt-hide-home-feed': '',
-  });
-});
-
-test('Hide Home Feed off sets no hide-home-feed page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideHomeFeed: false })), {});
-});
-
 test('Hide Home Feed and Hide Comments together set both page flags', () => {
   assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideHomeFeed: true, hideComments: true })), {
     'data-ponyt-hide-home-feed': '',
     'data-ponyt-hide-comments': '',
   });
-});
-
-test('Hide Shorts on sets the hide-shorts page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideShorts: true })), {
-    'data-ponyt-hide-shorts': '',
-  });
-});
-
-test('Hide Shorts off sets no hide-shorts page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideShorts: false })), {});
 });
 
 const shortsOn = core.normalizeSettings({ hideShorts: true });
@@ -168,16 +138,6 @@ test('non-Shorts URLs do not redirect', () => {
 
 test('Shorts URLs do not redirect while Hide Shorts is off', () => {
   assert.equal(core.shortsRedirect('https://www.youtube.com/shorts/abc123', shortsOff), null);
-});
-
-test('Hide Recommendations on sets the hide-recommendations page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideRecommendations: true })), {
-    'data-ponyt-hide-recommendations': '',
-  });
-});
-
-test('Hide Recommendations off sets no hide-recommendations page flag', () => {
-  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideRecommendations: false })), {});
 });
 
 const recommendationsHidden = core.normalizeSettings({ hideRecommendations: true });
@@ -246,6 +206,10 @@ test('every Toggle on with a fixed Videos Per Row sets all page flags', () => {
 });
 
 for (const [toggle, flag] of [
+  ['hideShorts', 'data-ponyt-hide-shorts'],
+  ['hideHomeFeed', 'data-ponyt-hide-home-feed'],
+  ['hideRecommendations', 'data-ponyt-hide-recommendations'],
+  ['hideComments', 'data-ponyt-hide-comments'],
   ['hideSidebar', 'data-ponyt-hide-sidebar'],
   ['hideTopicChips', 'data-ponyt-hide-topic-chips'],
   ['hideCreateAndNotifications', 'data-ponyt-hide-create-and-notifications'],

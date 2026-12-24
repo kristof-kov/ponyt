@@ -1,32 +1,29 @@
-const PonytCore = (() => {
-  const DEFAULT_SETTINGS = Object.freeze({
-    hideShorts: false,
-    hideHomeFeed: false,
-    hideRecommendations: false,
-    hideComments: false,
-    hideSidebar: false,
-    hideTopicChips: false,
-    hideCreateAndNotifications: false,
-    videosPerRowDefault: true,
-    videosPerRow: 4,
+const ponytCore = (() => {
+  const TOGGLES = Object.freeze({
+    hideShorts: 'Hide Shorts',
+    hideHomeFeed: 'Hide Home Feed',
+    hideRecommendations: 'Hide Recommendations',
+    hideComments: 'Hide Comments',
+    hideSidebar: 'Hide Sidebar',
+    hideTopicChips: 'Hide Topic Chips',
+    hideCreateAndNotifications: 'Hide Create and Notifications',
   });
 
-  const VIDEOS_PER_ROW_MIN = 2;
-  const VIDEOS_PER_ROW_MAX = 8;
+  const VIDEOS_PER_ROW = Object.freeze({ min: 2, max: 8, initial: 4 });
+
+  const DEFAULT_SETTINGS = Object.freeze({
+    ...Object.fromEntries(Object.keys(TOGGLES).map((toggle) => [toggle, false])),
+    videosPerRowDefault: true,
+    videosPerRow: VIDEOS_PER_ROW.initial,
+  });
 
   const PAGE_FLAG_PREFIX = 'data-ponyt-';
 
-  const TOGGLE_PAGE_FLAGS = {
-    hideShorts: `${PAGE_FLAG_PREFIX}hide-shorts`,
-    hideHomeFeed: `${PAGE_FLAG_PREFIX}hide-home-feed`,
-    hideRecommendations: `${PAGE_FLAG_PREFIX}hide-recommendations`,
-    hideComments: `${PAGE_FLAG_PREFIX}hide-comments`,
-    hideSidebar: `${PAGE_FLAG_PREFIX}hide-sidebar`,
-    hideTopicChips: `${PAGE_FLAG_PREFIX}hide-topic-chips`,
-    hideCreateAndNotifications: `${PAGE_FLAG_PREFIX}hide-create-and-notifications`,
-  };
-
   const VIDEOS_PER_ROW_PAGE_FLAG = `${PAGE_FLAG_PREFIX}videos-per-row`;
+
+  function togglePageFlag(toggle) {
+    return PAGE_FLAG_PREFIX + toggle.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+  }
 
   function normalizeSettings(stored) {
     const source = isObject(stored) ? stored : {};
@@ -40,14 +37,14 @@ const PonytCore = (() => {
   }
 
   function clampVideosPerRow(value) {
-    if (!Number.isFinite(value)) return DEFAULT_SETTINGS.videosPerRow;
-    return Math.min(VIDEOS_PER_ROW_MAX, Math.max(VIDEOS_PER_ROW_MIN, Math.round(value)));
+    if (!Number.isFinite(value)) return VIDEOS_PER_ROW.initial;
+    return Math.min(VIDEOS_PER_ROW.max, Math.max(VIDEOS_PER_ROW.min, Math.round(value)));
   }
 
   function pageFlags(settings) {
     const flags = {};
-    for (const [toggle, flag] of Object.entries(TOGGLE_PAGE_FLAGS)) {
-      if (settings[toggle]) flags[flag] = '';
+    for (const toggle of Object.keys(TOGGLES)) {
+      if (settings[toggle]) flags[togglePageFlag(toggle)] = '';
     }
     if (!settings.videosPerRowDefault) {
       flags[VIDEOS_PER_ROW_PAGE_FLAG] = String(clampVideosPerRow(settings.videosPerRow));
@@ -74,7 +71,16 @@ const PonytCore = (() => {
     return typeof value === 'object' && value !== null;
   }
 
-  return { DEFAULT_SETTINGS, PAGE_FLAG_PREFIX, normalizeSettings, pageFlags, shortsRedirect, shouldBlockAutoplay };
+  return {
+    TOGGLES,
+    VIDEOS_PER_ROW,
+    DEFAULT_SETTINGS,
+    PAGE_FLAG_PREFIX,
+    normalizeSettings,
+    pageFlags,
+    shortsRedirect,
+    shouldBlockAutoplay,
+  };
 })();
 
-if (typeof module !== 'undefined') module.exports = PonytCore;
+if (typeof module !== 'undefined') module.exports = ponytCore;

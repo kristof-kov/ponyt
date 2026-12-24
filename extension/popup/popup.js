@@ -1,24 +1,37 @@
-const inputs = document.querySelectorAll('input[data-setting]');
-const videosPerRowSlider = document.querySelector('input[data-setting="videosPerRow"]');
+const toggleList = document.querySelector('#toggles');
+const videosPerRowSlider = document.querySelector('#videos-per-row');
 const videosPerRowOutput = videosPerRowSlider.parentElement.querySelector('output');
+const videosPerRowDefault = document.querySelector('#videos-per-row-default');
 
-for (const input of inputs) {
-  const isSlider = input.type === 'range';
-  input.addEventListener(isSlider ? 'input' : 'change', () => {
-    saveSetting(input.dataset.setting, isSlider ? Number(input.value) : input.checked);
-  });
-}
+const toggleInputs = Object.entries(ponytCore.TOGGLES).map(([toggle, label]) => {
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.disabled = true;
+  input.addEventListener('change', () => saveSetting(toggle, input.checked));
+  const row = document.createElement('label');
+  row.append(input, ` ${label}`);
+  toggleList.append(row);
+  return [toggle, input];
+});
+
+videosPerRowSlider.min = ponytCore.VIDEOS_PER_ROW.min;
+videosPerRowSlider.max = ponytCore.VIDEOS_PER_ROW.max;
 
 videosPerRowSlider.addEventListener('input', () => {
   videosPerRowOutput.value = videosPerRowSlider.value;
+  saveSetting('videosPerRow', Number(videosPerRowSlider.value));
 });
 
+videosPerRowDefault.addEventListener('change', () => saveSetting('videosPerRowDefault', videosPerRowDefault.checked));
+
 watchSettings((settings) => {
-  for (const input of inputs) {
-    if (input.type === 'range') input.value = settings[input.dataset.setting];
-    else input.checked = settings[input.dataset.setting];
+  for (const [toggle, input] of toggleInputs) {
+    input.checked = settings[toggle];
     input.disabled = false;
   }
+  videosPerRowDefault.checked = settings.videosPerRowDefault;
+  videosPerRowDefault.disabled = false;
+  videosPerRowSlider.value = settings.videosPerRow;
   videosPerRowSlider.disabled = settings.videosPerRowDefault;
   videosPerRowOutput.value = settings.videosPerRow;
 });

@@ -8,6 +8,9 @@ test('settings default to all Toggles off and Videos Per Row on Default with 4 r
     hideHomeFeed: false,
     hideRecommendations: false,
     hideComments: false,
+    hideSidebar: false,
+    hideTopicChips: false,
+    hideCreateAndNotifications: false,
     videosPerRowDefault: true,
     videosPerRow: 4,
   });
@@ -19,6 +22,9 @@ test('stored valid settings are kept and missing ones filled from defaults', () 
     hideHomeFeed: false,
     hideRecommendations: false,
     hideComments: true,
+    hideSidebar: false,
+    hideTopicChips: false,
+    hideCreateAndNotifications: false,
     videosPerRowDefault: true,
     videosPerRow: 6,
   });
@@ -28,9 +34,12 @@ test('unknown keys are dropped', () => {
   const settings = core.normalizeSettings({ hideComments: true, legacyThing: 1, __proto__x: 'y' });
   assert.deepEqual(Object.keys(settings).sort(), [
     'hideComments',
+    'hideCreateAndNotifications',
     'hideHomeFeed',
     'hideRecommendations',
     'hideShorts',
+    'hideSidebar',
+    'hideTopicChips',
     'videosPerRow',
     'videosPerRowDefault',
   ]);
@@ -216,6 +225,9 @@ test('every Toggle on with a fixed Videos Per Row sets all page flags', () => {
         hideHomeFeed: true,
         hideRecommendations: true,
         hideComments: true,
+        hideSidebar: true,
+        hideTopicChips: true,
+        hideCreateAndNotifications: true,
         videosPerRowDefault: false,
         videosPerRow: 3,
       }),
@@ -225,7 +237,24 @@ test('every Toggle on with a fixed Videos Per Row sets all page flags', () => {
       'data-ponyt-hide-home-feed': '',
       'data-ponyt-hide-recommendations': '',
       'data-ponyt-hide-comments': '',
+      'data-ponyt-hide-sidebar': '',
+      'data-ponyt-hide-topic-chips': '',
+      'data-ponyt-hide-create-and-notifications': '',
       'data-ponyt-videos-per-row': '3',
     },
   );
 });
+
+for (const [toggle, flag] of [
+  ['hideSidebar', 'data-ponyt-hide-sidebar'],
+  ['hideTopicChips', 'data-ponyt-hide-topic-chips'],
+  ['hideCreateAndNotifications', 'data-ponyt-hide-create-and-notifications'],
+]) {
+  test(`${toggle} on sets the ${flag} page flag`, () => {
+    assert.deepEqual(core.pageFlags(core.normalizeSettings({ [toggle]: true })), { [flag]: '' });
+  });
+
+  test(`${toggle} off sets no ${flag} page flag`, () => {
+    assert.deepEqual(core.pageFlags(core.normalizeSettings({ [toggle]: false })), {});
+  });
+}

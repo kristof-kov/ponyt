@@ -44,15 +44,17 @@ function listenWhile(active, type, listener, capture = false) {
   else document.removeEventListener(type, listener, capture);
 }
 
-function resizePlayerOnLayoutChange(previous, settings) {
-  if (previous.hideRecommendations !== settings.hideRecommendations) window.dispatchEvent(new Event('resize'));
+const LAYOUT_TOGGLES = ['hideRecommendations', 'hideSidebar'];
+
+function resizeOnLayoutChange(previous, settings) {
+  if (LAYOUT_TOGGLES.some((toggle) => previous[toggle] !== settings[toggle])) window.dispatchEvent(new Event('resize'));
 }
 
 watchSettings((settings) => {
   const previous = currentSettings;
   currentSettings = settings;
   applyPageFlags(settings);
-  resizePlayerOnLayoutChange(previous, settings);
+  resizeOnLayoutChange(previous, settings);
   listenWhile(settings.hideShorts, 'yt-navigate-finish', redirectShorts);
   listenWhile(settings.hideRecommendations, 'ended', cancelAutoplay, true);
   redirectShorts();

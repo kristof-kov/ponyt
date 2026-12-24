@@ -4,6 +4,9 @@ const PonytCore = (() => {
     hideHomeFeed: false,
     hideRecommendations: false,
     hideComments: false,
+    hideSidebar: false,
+    hideTopicChips: false,
+    hideCreateAndNotifications: false,
     videosPerRowDefault: true,
     videosPerRow: 4,
   });
@@ -18,6 +21,9 @@ const PonytCore = (() => {
     hideHomeFeed: `${PAGE_FLAG_PREFIX}hide-home-feed`,
     hideRecommendations: `${PAGE_FLAG_PREFIX}hide-recommendations`,
     hideComments: `${PAGE_FLAG_PREFIX}hide-comments`,
+    hideSidebar: `${PAGE_FLAG_PREFIX}hide-sidebar`,
+    hideTopicChips: `${PAGE_FLAG_PREFIX}hide-topic-chips`,
+    hideCreateAndNotifications: `${PAGE_FLAG_PREFIX}hide-create-and-notifications`,
   };
 
   const VIDEOS_PER_ROW_PAGE_FLAG = `${PAGE_FLAG_PREFIX}videos-per-row`;

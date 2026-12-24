@@ -22,9 +22,12 @@ html[data-ponyt-hide-shorts] ytd-shorts {
 
 /* hide home feed */
 html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
-html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
-html[data-ponyt-hide-home-feed] ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar {
+html[data-ponyt-hide-home-feed] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
   display: none !important;
+}
+
+html[data-ponyt-hide-home-feed] ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar {
+  height: 56px !important;
 }
 
 /* hide comments */
@@ -75,10 +78,13 @@ html[data-ponyt-hide-sidebar] ytd-app ytd-page-manager {
 
 /* hide topic chips */
 html[data-ponyt-hide-topic-chips] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
-html[data-ponyt-hide-topic-chips] ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar,
 html[data-ponyt-hide-topic-chips] ytd-watch-flexy #related yt-related-chip-cloud-renderer,
 html[data-ponyt-hide-topic-chips] ytd-watch-flexy #related chip-bar-view-model {
   display: none !important;
+}
+
+html[data-ponyt-hide-topic-chips] ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar {
+  height: 56px !important;
 }
 
 /* hide create and notifications */

@@ -1,6 +1,22 @@
 const root = document.documentElement;
 
+const SETTINGS_CACHE_KEY = 'ponyt-settings';
+
 let currentSettings = ponytCore.normalizeSettings({});
+
+function cachedSettings() {
+  try {
+    return ponytCore.normalizeSettings(JSON.parse(localStorage.getItem(SETTINGS_CACHE_KEY)));
+  } catch {
+    return ponytCore.normalizeSettings({});
+  }
+}
+
+function cacheSettings(settings) {
+  try {
+    localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(settings));
+  } catch {}
+}
 
 function applyPageFlags(settings) {
   const flags = ponytCore.pageFlags(settings);
@@ -23,7 +39,6 @@ function redirectShorts() {
   if (target) location.replace(target);
 }
 
-
 const AUTOPLAY_CANCEL_BUTTON = '#movie_player .ytp-autonav-endscreen-upnext-cancel-button';
 
 function cancelAutoplay(event) {
@@ -39,9 +54,9 @@ function clickWhenPresent(selector, { attempts, intervalMs }) {
   else if (attempts > 1) setTimeout(() => clickWhenPresent(selector, { attempts: attempts - 1, intervalMs }), intervalMs);
 }
 
-function listenWhile(active, type, listener, capture = false) {
-  if (active) document.addEventListener(type, listener, capture);
-  else document.removeEventListener(type, listener, capture);
+function listenWhile(active, target, type, listener, capture = false) {
+  if (active) target.addEventListener(type, listener, capture);
+  else target.removeEventListener(type, listener, capture);
 }
 
 const LAYOUT_TOGGLES = ['hideRecommendations', 'hideSidebar'];
@@ -50,12 +65,19 @@ function resizeOnLayoutChange(previous, settings) {
   if (LAYOUT_TOGGLES.some((toggle) => previous[toggle] !== settings[toggle])) window.dispatchEvent(new Event('resize'));
 }
 
-watchSettings((settings) => {
+function applySettings(settings) {
   const previous = currentSettings;
   currentSettings = settings;
   applyPageFlags(settings);
   resizeOnLayoutChange(previous, settings);
-  listenWhile(settings.hideShorts, 'yt-navigate-finish', redirectShorts);
-  listenWhile(settings.hideRecommendations, 'ended', cancelAutoplay, true);
+  listenWhile(settings.hideShorts, document, 'yt-navigate-finish', redirectShorts);
+  listenWhile(settings.hideRecommendations, document, 'ended', cancelAutoplay, true);
   redirectShorts();
+}
+
+applySettings(cachedSettings());
+
+watchSettings((settings) => {
+  cacheSettings(settings);
+  applySettings(settings);
 });

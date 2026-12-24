@@ -100,3 +100,63 @@ test('Hide Home Feed and Hide Comments together set both page flags', () => {
     'data-ponyt-hide-comments': '',
   });
 });
+
+test('Hide Shorts on sets the hide-shorts page flag', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideShorts: true })), {
+    'data-ponyt-hide-shorts': '',
+  });
+});
+
+test('Hide Shorts off sets no hide-shorts page flag', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideShorts: false })), {});
+});
+
+const shortsOn = core.normalizeSettings({ hideShorts: true });
+const shortsOff = core.normalizeSettings({ hideShorts: false });
+
+test('a Shorts URL redirects to the Watch Page while Hide Shorts is on', () => {
+  assert.equal(
+    core.shortsRedirect('https://www.youtube.com/shorts/abc_DEF-123', shortsOn),
+    'https://www.youtube.com/watch?v=abc_DEF-123',
+  );
+});
+
+test('a Shorts URL with a trailing slash still redirects', () => {
+  assert.equal(
+    core.shortsRedirect('https://www.youtube.com/shorts/abc123/', shortsOn),
+    'https://www.youtube.com/watch?v=abc123',
+  );
+});
+
+test('extra query parameters on a Shorts URL are kept after the video id', () => {
+  assert.equal(
+    core.shortsRedirect('https://www.youtube.com/shorts/abc123?feature=share&t=5', shortsOn),
+    'https://www.youtube.com/watch?v=abc123&feature=share&t=5',
+  );
+});
+
+test('a hash on a Shorts URL is kept', () => {
+  assert.equal(
+    core.shortsRedirect('https://www.youtube.com/shorts/abc123#x', shortsOn),
+    'https://www.youtube.com/watch?v=abc123#x',
+  );
+});
+
+test('non-Shorts URLs do not redirect', () => {
+  for (const url of [
+    'https://www.youtube.com/',
+    'https://www.youtube.com/watch?v=abc123',
+    'https://www.youtube.com/shorts',
+    'https://www.youtube.com/shorts/',
+    'https://www.youtube.com/shorts/abc123/extra',
+    'https://www.youtube.com/@channel/shorts',
+    'https://www.youtube.com/results?search_query=shorts',
+    'not a url',
+  ]) {
+    assert.equal(core.shortsRedirect(url, shortsOn), null, url);
+  }
+});
+
+test('Shorts URLs do not redirect while Hide Shorts is off', () => {
+  assert.equal(core.shortsRedirect('https://www.youtube.com/shorts/abc123', shortsOff), null);
+});

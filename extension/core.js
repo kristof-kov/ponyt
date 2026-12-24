@@ -14,6 +14,7 @@ const PonytCore = (() => {
   const PAGE_FLAG_PREFIX = 'data-ponyt-';
 
   const TOGGLE_PAGE_FLAGS = {
+    hideShorts: `${PAGE_FLAG_PREFIX}hide-shorts`,
     hideHomeFeed: `${PAGE_FLAG_PREFIX}hide-home-feed`,
     hideComments: `${PAGE_FLAG_PREFIX}hide-comments`,
   };
@@ -42,11 +43,22 @@ const PonytCore = (() => {
     return flags;
   }
 
+  const SHORTS_PATH = /^\/shorts\/([\w-]+)\/?$/;
+
+  function shortsRedirect(url, settings) {
+    if (!settings.hideShorts || !URL.canParse(url)) return null;
+    const parsed = new URL(url);
+    const match = SHORTS_PATH.exec(parsed.pathname);
+    if (!match) return null;
+    const params = new URLSearchParams([['v', match[1]], ...parsed.searchParams]);
+    return `${parsed.origin}/watch?${params}${parsed.hash}`;
+  }
+
   function isObject(value) {
     return typeof value === 'object' && value !== null;
   }
 
-  return { DEFAULT_SETTINGS, PAGE_FLAG_PREFIX, normalizeSettings, pageFlags };
+  return { DEFAULT_SETTINGS, PAGE_FLAG_PREFIX, normalizeSettings, pageFlags, shortsRedirect };
 })();
 
 if (typeof module !== 'undefined') module.exports = PonytCore;

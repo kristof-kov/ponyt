@@ -96,15 +96,8 @@ html[data-ponyt-hide-create-and-notifications] ytd-masthead ytd-notification-top
 }
 
 /* videos per row */
-html[data-ponyt-videos-per-row="2"] { --ponyt-videos-per-row: 2; }
-html[data-ponyt-videos-per-row="3"] { --ponyt-videos-per-row: 3; }
-html[data-ponyt-videos-per-row="4"] { --ponyt-videos-per-row: 4; }
-html[data-ponyt-videos-per-row="5"] { --ponyt-videos-per-row: 5; }
-html[data-ponyt-videos-per-row="6"] { --ponyt-videos-per-row: 6; }
-html[data-ponyt-videos-per-row="7"] { --ponyt-videos-per-row: 7; }
-html[data-ponyt-videos-per-row="8"] { --ponyt-videos-per-row: 8; }
-
 html[data-ponyt-videos-per-row] {
+  --ponyt-videos-per-row: attr(data-ponyt-videos-per-row type(<number>));
   --ponyt-video-details-scale: calc(1 + max(0, 4 - var(--ponyt-videos-per-row)) * 0.125 - max(0, var(--ponyt-videos-per-row) - 4) * 0.0625);
 }
 

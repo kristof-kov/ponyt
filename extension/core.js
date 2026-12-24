@@ -10,7 +10,7 @@ const ponytCore = (() => {
     hideCreateAndNotifications: 'Hide Create and Notifications',
   });
 
-  const VIDEOS_PER_ROW = Object.freeze({ min: 2, max: 8, initial: 4 });
+  const VIDEOS_PER_ROW = Object.freeze({ min: 2, max: 8, initial: 3 });
 
   const DEFAULT_SETTINGS = Object.freeze({
     ...Object.fromEntries(Object.keys(TOGGLES).map((toggle) => [toggle, false])),

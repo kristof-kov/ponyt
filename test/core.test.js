@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const core = require('../extension/core.js');
 
-test('settings default to all Toggles off and Videos Per Row on Default with 4 remembered', () => {
+test('settings default to all Toggles off and Videos Per Row on Default with 3 remembered', () => {
   assert.deepEqual(core.normalizeSettings(undefined), {
     hideShorts: false,
     hideHomeFeed: false,
@@ -13,7 +13,7 @@ test('settings default to all Toggles off and Videos Per Row on Default with 4 r
     hideTopicChips: false,
     hideCreateAndNotifications: false,
     videosPerRowDefault: true,
-    videosPerRow: 4,
+    videosPerRow: 3,
   });
 });
 
@@ -78,8 +78,8 @@ test('Videos Per Row is clamped to 2–8 and must be a whole number', () => {
   assert.equal(core.normalizeSettings({ videosPerRow: 2 }).videosPerRow, 2);
   assert.equal(core.normalizeSettings({ videosPerRow: 8 }).videosPerRow, 8);
   assert.equal(core.normalizeSettings({ videosPerRow: 5.6 }).videosPerRow, 6);
-  assert.equal(core.normalizeSettings({ videosPerRow: NaN }).videosPerRow, 4);
-  assert.equal(core.normalizeSettings({ videosPerRow: Infinity }).videosPerRow, 4);
+  assert.equal(core.normalizeSettings({ videosPerRow: NaN }).videosPerRow, 3);
+  assert.equal(core.normalizeSettings({ videosPerRow: Infinity }).videosPerRow, 3);
 });
 
 test('default settings put no page flags on the root', () => {
@@ -169,9 +169,9 @@ test('Videos Per Row off Default sets the chosen count as the videos-per-row pag
   });
 });
 
-test('Videos Per Row off Default uses 4 the first time', () => {
+test('Videos Per Row off Default uses 3 the first time', () => {
   assert.deepEqual(core.pageFlags(core.normalizeSettings({ videosPerRowDefault: false })), {
-    'data-ponyt-videos-per-row': '4',
+    'data-ponyt-videos-per-row': '3',
   });
 });
 

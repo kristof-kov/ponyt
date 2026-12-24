@@ -1,14 +1,14 @@
-# <img src="extension/icons/icon128.png" height="32" alt=""> ponyt
+# ponyt <img src="extension/icons/icon128.png" height="32" align="absmiddle" alt="">
 
 a minimal Chromium extension that hides distracting parts of YouTube
 
-the name comes from _ponty_ [poɲc], Hungarian for carp
+the name comes from **ponty** _[poɲc]_, Hungarian for carp (he doesn't like bait)
 
 ## features
 
 toggles for hiding each (off by default):
 
-- shorts (shorts links open as normal videos)
+- shorts (links open as normal videos)
 - home feed
 - recommendations (and autoplay)
 - comments
@@ -31,3 +31,5 @@ requires Chromium 133 or newer
 ```sh
 node --test
 ```
+
+<img src="extension/icons/icon128.png" height="32" align="absmiddle" alt=""> <img src="extension/icons/icon128.png" height="32" align="absmiddle" alt=""> <img src="extension/icons/icon128.png" height="32" align="absmiddle" alt="">

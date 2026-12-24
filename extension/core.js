@@ -16,6 +16,7 @@ const PonytCore = (() => {
   const TOGGLE_PAGE_FLAGS = {
     hideShorts: `${PAGE_FLAG_PREFIX}hide-shorts`,
     hideHomeFeed: `${PAGE_FLAG_PREFIX}hide-home-feed`,
+    hideRecommendations: `${PAGE_FLAG_PREFIX}hide-recommendations`,
     hideComments: `${PAGE_FLAG_PREFIX}hide-comments`,
   };
 
@@ -54,11 +55,15 @@ const PonytCore = (() => {
     return `${parsed.origin}/watch?${params}${parsed.hash}`;
   }
 
+  function shouldBlockAutoplay(settings, { playlistPlaying }) {
+    return settings.hideRecommendations && !playlistPlaying;
+  }
+
   function isObject(value) {
     return typeof value === 'object' && value !== null;
   }
 
-  return { DEFAULT_SETTINGS, PAGE_FLAG_PREFIX, normalizeSettings, pageFlags, shortsRedirect };
+  return { DEFAULT_SETTINGS, PAGE_FLAG_PREFIX, normalizeSettings, pageFlags, shortsRedirect, shouldBlockAutoplay };
 })();
 
 if (typeof module !== 'undefined') module.exports = PonytCore;

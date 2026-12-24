@@ -160,3 +160,29 @@ test('non-Shorts URLs do not redirect', () => {
 test('Shorts URLs do not redirect while Hide Shorts is off', () => {
   assert.equal(core.shortsRedirect('https://www.youtube.com/shorts/abc123', shortsOff), null);
 });
+
+test('Hide Recommendations on sets the hide-recommendations page flag', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideRecommendations: true })), {
+    'data-ponyt-hide-recommendations': '',
+  });
+});
+
+test('Hide Recommendations off sets no hide-recommendations page flag', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ hideRecommendations: false })), {});
+});
+
+const recommendationsHidden = core.normalizeSettings({ hideRecommendations: true });
+const recommendationsShown = core.normalizeSettings({ hideRecommendations: false });
+
+test('autoplay is blocked when Recommendations are hidden and no playlist is playing', () => {
+  assert.equal(core.shouldBlockAutoplay(recommendationsHidden, { playlistPlaying: false }), true);
+});
+
+test('a playlist still advances when Recommendations are hidden', () => {
+  assert.equal(core.shouldBlockAutoplay(recommendationsHidden, { playlistPlaying: true }), false);
+});
+
+test('autoplay is left alone when Recommendations are shown', () => {
+  assert.equal(core.shouldBlockAutoplay(recommendationsShown, { playlistPlaying: false }), false);
+  assert.equal(core.shouldBlockAutoplay(recommendationsShown, { playlistPlaying: true }), false);
+});

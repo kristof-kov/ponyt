@@ -57,3 +57,52 @@ html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([fullscreen]):not(:has
   padding-left: var(--ytd-watch-flexy-horizontal-page-margin, 16px) !important;
   padding-right: var(--ytd-watch-flexy-horizontal-page-margin, 16px) !important;
 }
+
+/* videos per row: the root value is copied into a variable so the grid rules below are written once */
+html[data-ponyt-videos-per-row="2"] { --ponyt-videos-per-row: 2; }
+html[data-ponyt-videos-per-row="3"] { --ponyt-videos-per-row: 3; }
+html[data-ponyt-videos-per-row="4"] { --ponyt-videos-per-row: 4; }
+html[data-ponyt-videos-per-row="5"] { --ponyt-videos-per-row: 5; }
+html[data-ponyt-videos-per-row="6"] { --ponyt-videos-per-row: 6; }
+html[data-ponyt-videos-per-row="7"] { --ponyt-videos-per-row: 7; }
+html[data-ponyt-videos-per-row="8"] { --ponyt-videos-per-row: 8; }
+
+html[data-ponyt-videos-per-row] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: var(--ponyt-videos-per-row) !important;
+  --ytd-rich-grid-item-min-width: 0px !important;
+  --ytd-rich-grid-item-max-width: none !important;
+}
+
+/* search results are a list rather than a grid, so they are laid out as one here, with anything that is not a video spanning the row */
+html[data-ponyt-videos-per-row] ytd-search ytd-item-section-renderer > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ponyt-videos-per-row), minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+html[data-ponyt-videos-per-row] ytd-search ytd-item-section-renderer > #contents > ytd-video-renderer {
+  min-width: 0;
+  margin-top: 0 !important;
+  overflow: hidden;
+}
+
+html[data-ponyt-videos-per-row] ytd-search ytd-item-section-renderer > #contents > :not(ytd-video-renderer) {
+  grid-column: 1 / -1;
+}
+
+html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer #dismissible {
+  flex-direction: column;
+}
+
+html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer .text-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer ytd-thumbnail {
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 0 12px !important;
+}

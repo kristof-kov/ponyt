@@ -186,3 +186,46 @@ test('autoplay is left alone when Recommendations are shown', () => {
   assert.equal(core.shouldBlockAutoplay(recommendationsShown, { playlistPlaying: false }), false);
   assert.equal(core.shouldBlockAutoplay(recommendationsShown, { playlistPlaying: true }), false);
 });
+
+test('Videos Per Row on Default sets no videos-per-row page value', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ videosPerRowDefault: true, videosPerRow: 6 })), {});
+});
+
+test('Videos Per Row off Default sets the chosen count as the videos-per-row page value', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ videosPerRowDefault: false, videosPerRow: 6 })), {
+    'data-ponyt-videos-per-row': '6',
+  });
+});
+
+test('Videos Per Row off Default uses 4 the first time', () => {
+  assert.deepEqual(core.pageFlags(core.normalizeSettings({ videosPerRowDefault: false })), {
+    'data-ponyt-videos-per-row': '4',
+  });
+});
+
+test('the videos-per-row page value is clamped to 2–8', () => {
+  assert.equal(core.pageFlags({ ...core.normalizeSettings({ videosPerRowDefault: false }), videosPerRow: 12 })['data-ponyt-videos-per-row'], '8');
+  assert.equal(core.pageFlags({ ...core.normalizeSettings({ videosPerRowDefault: false }), videosPerRow: 0 })['data-ponyt-videos-per-row'], '2');
+});
+
+test('every Toggle on with a fixed Videos Per Row sets all page flags', () => {
+  assert.deepEqual(
+    core.pageFlags(
+      core.normalizeSettings({
+        hideShorts: true,
+        hideHomeFeed: true,
+        hideRecommendations: true,
+        hideComments: true,
+        videosPerRowDefault: false,
+        videosPerRow: 3,
+      }),
+    ),
+    {
+      'data-ponyt-hide-shorts': '',
+      'data-ponyt-hide-home-feed': '',
+      'data-ponyt-hide-recommendations': '',
+      'data-ponyt-hide-comments': '',
+      'data-ponyt-videos-per-row': '3',
+    },
+  );
+});

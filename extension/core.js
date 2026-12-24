@@ -20,6 +20,8 @@ const PonytCore = (() => {
     hideComments: `${PAGE_FLAG_PREFIX}hide-comments`,
   };
 
+  const VIDEOS_PER_ROW_PAGE_FLAG = `${PAGE_FLAG_PREFIX}videos-per-row`;
+
   function normalizeSettings(stored) {
     const source = isObject(stored) ? stored : {};
     const settings = {};
@@ -40,6 +42,9 @@ const PonytCore = (() => {
     const flags = {};
     for (const [toggle, flag] of Object.entries(TOGGLE_PAGE_FLAGS)) {
       if (settings[toggle]) flags[flag] = '';
+    }
+    if (!settings.videosPerRowDefault) {
+      flags[VIDEOS_PER_ROW_PAGE_FLAG] = String(clampVideosPerRow(settings.videosPerRow));
     }
     return flags;
   }

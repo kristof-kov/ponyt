@@ -23,3 +23,28 @@ label {
 input {
   margin: 0;
 }
+
+fieldset {
+  margin: 10px 0 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+output {
+  min-width: 1ch;
+}
+
+input[type="range"]:disabled + output {
+  opacity: 0.5;
+}

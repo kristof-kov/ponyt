@@ -36,20 +36,24 @@ html[data-ponyt-hide-comments] ytd-watch-flexy ytd-comments-entry-point-header-r
 /* hide recommendations: #related moves below the video on narrow windows, so it is hidden by id rather than by column */
 html[data-ponyt-hide-recommendations] ytd-watch-flexy #related,
 html[data-ponyt-hide-recommendations] #movie_player .ytp-autonav-endscreen-countdown-overlay,
-html[data-ponyt-hide-recommendations] #movie_player .videowall-endscreen {
+html[data-ponyt-hide-recommendations] #movie_player .videowall-endscreen,
+html[data-ponyt-hide-recommendations] #movie_player .ytp-fullscreen-grid {
   display: none !important;
 }
 
-/* centered layout: skipped while #secondary also holds a playlist or live chat, so those keep their column */
-html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([fullscreen]):not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) #secondary {
-  display: none !important;
+/* the emptied column goes, unless it also holds a playlist or live chat */
+html[data-ponyt-hide-recommendations] ytd-watch-flexy:not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) {
+  & #secondary {
+    display: none !important;
+  }
+
+  & #columns {
+    min-width: 0 !important;
+  }
 }
 
-html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([fullscreen]):not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) #columns {
-  min-width: 0 !important;
-}
-
-html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([fullscreen]):not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) #primary {
+/* centered layout: theater and fullscreen keep youtube's wide player */
+html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([theater]):not([fullscreen]):not(:has(#secondary #playlist:not([hidden]), #secondary ytd-live-chat-frame)) #primary {
   min-width: 0 !important;
   max-width: 1280px !important;
   margin-left: auto !important;

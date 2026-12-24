@@ -39,6 +39,16 @@ function redirectShorts() {
   if (target) location.replace(target);
 }
 
+function redirectShortsLink(event) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.composedPath().find((node) => node instanceof HTMLAnchorElement && node.href);
+  const target = link && ponytCore.shortsRedirect(link.href, currentSettings);
+  if (!target) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  location.assign(target);
+}
+
 const AUTOPLAY_CANCEL_BUTTON = '#movie_player .ytp-autonav-endscreen-upnext-cancel-button';
 
 function cancelAutoplay(event) {
@@ -70,6 +80,7 @@ function applySettings(settings) {
   currentSettings = settings;
   applyPageFlags(settings);
   resizeOnLayoutChange(previous, settings);
+  listenWhile(settings.hideShorts, window, 'click', redirectShortsLink, true);
   listenWhile(settings.hideShorts, document, 'yt-navigate-finish', redirectShorts);
   listenWhile(settings.hideRecommendations, document, 'ended', cancelAutoplay, true);
   redirectShorts();

@@ -62,18 +62,26 @@ html[data-ponyt-hide-recommendations] ytd-watch-flexy:not([theater]):not([fullsc
 }
 
 /* videos per row */
-html[data-ponyt-videos-per-row="2"] { --ponyt-videos-per-row: 2; }
-html[data-ponyt-videos-per-row="3"] { --ponyt-videos-per-row: 3; }
-html[data-ponyt-videos-per-row="4"] { --ponyt-videos-per-row: 4; }
-html[data-ponyt-videos-per-row="5"] { --ponyt-videos-per-row: 5; }
-html[data-ponyt-videos-per-row="6"] { --ponyt-videos-per-row: 6; }
-html[data-ponyt-videos-per-row="7"] { --ponyt-videos-per-row: 7; }
-html[data-ponyt-videos-per-row="8"] { --ponyt-videos-per-row: 8; }
+html[data-ponyt-videos-per-row="2"] { --ponyt-videos-per-row: 2; --ponyt-video-title-size: 20px; }
+html[data-ponyt-videos-per-row="3"] { --ponyt-videos-per-row: 3; --ponyt-video-title-size: 18px; }
+html[data-ponyt-videos-per-row="4"] { --ponyt-videos-per-row: 4; --ponyt-video-title-size: 16px; }
+html[data-ponyt-videos-per-row="5"] { --ponyt-videos-per-row: 5; --ponyt-video-title-size: 15px; }
+html[data-ponyt-videos-per-row="6"] { --ponyt-videos-per-row: 6; --ponyt-video-title-size: 14px; }
+html[data-ponyt-videos-per-row="7"] { --ponyt-videos-per-row: 7; --ponyt-video-title-size: 13px; }
+html[data-ponyt-videos-per-row="8"] { --ponyt-videos-per-row: 8; --ponyt-video-title-size: 12px; }
 
 html[data-ponyt-videos-per-row] ytd-rich-grid-renderer {
   --ytd-rich-grid-items-per-row: var(--ponyt-videos-per-row) !important;
   --ytd-rich-grid-item-min-width: 0px !important;
   --ytd-rich-grid-item-max-width: none !important;
+}
+
+html[data-ponyt-videos-per-row] ytd-rich-grid-renderer .ytLockupMetadataViewModelTitle,
+html[data-ponyt-videos-per-row] ytd-rich-grid-renderer .ytLockupMetadataViewModelTitle *,
+html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer #video-title,
+html[data-ponyt-videos-per-row] ytd-search ytd-video-renderer #video-title * {
+  font-size: var(--ponyt-video-title-size) !important;
+  line-height: 1.375 !important;
 }
 
 html[data-ponyt-videos-per-row] ytd-search ytd-item-section-renderer > #contents {

@@ -17,9 +17,12 @@ const toggleInputs = Object.entries(ponytCore.TOGGLES).map(([toggle, label]) => 
 videosPerRowSlider.min = ponytCore.VIDEOS_PER_ROW.min;
 videosPerRowSlider.max = ponytCore.VIDEOS_PER_ROW.max;
 
+let unsavedVideosPerRow = null;
+
 videosPerRowSlider.addEventListener('input', () => {
   videosPerRowOutput.value = videosPerRowSlider.value;
-  saveSetting('videosPerRow', Number(videosPerRowSlider.value));
+  unsavedVideosPerRow = Number(videosPerRowSlider.value);
+  saveSetting('videosPerRow', unsavedVideosPerRow);
 });
 
 videosPerRowDefault.addEventListener('change', () => saveSetting('videosPerRowDefault', videosPerRowDefault.checked));
@@ -31,7 +34,9 @@ watchSettings((settings) => {
   }
   videosPerRowDefault.checked = settings.videosPerRowDefault;
   videosPerRowDefault.disabled = false;
-  videosPerRowSlider.value = settings.videosPerRow;
   videosPerRowSlider.disabled = settings.videosPerRowDefault;
+  if (unsavedVideosPerRow !== null && settings.videosPerRow !== unsavedVideosPerRow) return;
+  unsavedVideosPerRow = null;
+  videosPerRowSlider.value = settings.videosPerRow;
   videosPerRowOutput.value = settings.videosPerRow;
 });

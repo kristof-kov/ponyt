@@ -1,6 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const core = require('../extension/core.js');
+
+const stylesheet = fs.readFileSync(path.join(__dirname, '../extension/content/content.css'), 'utf8');
 
 test('settings default to all Toggles off and Videos Per Row on Default with 3 remembered', () => {
   assert.deepEqual(core.normalizeSettings(undefined), {
@@ -228,3 +232,13 @@ for (const [toggle, flag] of [
     assert.deepEqual(core.pageFlags(core.normalizeSettings({ [toggle]: false })), {});
   });
 }
+
+test('the stylesheet uses every page flag', () => {
+  const everythingOn = {
+    ...Object.fromEntries(Object.keys(core.TOGGLES).map((toggle) => [toggle, true])),
+    videosPerRowDefault: false,
+  };
+  for (const flag of Object.keys(core.pageFlags(core.normalizeSettings(everythingOn)))) {
+    assert.ok(stylesheet.includes(`[${flag}]`), `no rule for ${flag}`);
+  }
+});
